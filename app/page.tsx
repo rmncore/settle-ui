@@ -125,7 +125,15 @@ export default function HomePage() {
 
       <footer className="mt-32 flex flex-wrap items-center justify-between gap-4 border-t border-su-border pt-8 text-sm text-su-muted">
         <span className="flex items-center gap-2">
-          <Logo className="size-4" /> settle-ui. Free and open source.
+          <Logo className="size-4" /> settle-ui. Free and open source. Made by{" "}
+          <a
+            href="https://x.com/rmncore7"
+            target="_blank"
+            rel="noreferrer"
+            className="text-su-fg underline decoration-su-border underline-offset-4 hover:decoration-su-fg"
+          >
+            Raman Ransubhe (@rmncore7)
+          </a>
         </span>
         <span className="flex items-center gap-6">
           <Link href="/components" className="hover:text-su-fg">

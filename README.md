@@ -162,3 +162,7 @@ e2e/<name>.spec.ts
 ```
 
 See [CLAUDE.md](CLAUDE.md) for the design and motion principles every component follows.
+
+## Credits
+
+Made by Raman Ransubhe ([@rmncore7](https://x.com/rmncore7) on X).
