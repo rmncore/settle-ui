@@ -1,0 +1,184 @@
+/*
+ * settle-ui design + motion tokens as CSS variables.
+ * Keep in sync with src/lib/motion/tokens.ts.
+ */
+
+:root {
+  /* Easing */
+  --su-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --su-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --su-ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --su-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Durations */
+  --su-dur-instant: 100ms;
+  --su-dur-fast: 160ms;
+  --su-dur-base: 240ms;
+  --su-dur-slow: 400ms;
+  --su-dur-scene: 700ms;
+  --su-dur-sweep: 1600ms;
+  --su-dur-spin: 800ms;
+  --su-dur-caret: 1000ms;
+  --su-dur-dots: 1200ms;
+  --su-dur-bar: 1400ms;
+  --su-dur-ping: 2000ms;
+
+  /* Distances (mirrors `distance` in tokens.ts) */
+  --su-nudge: 3px;
+
+  /* Colour — light */
+  --su-fg: oklch(0.21 0.006 286);
+  --su-bg: oklch(0.985 0.002 286);
+  --su-surface: oklch(1 0 0);
+  --su-muted: oklch(0.5 0.01 286);
+  --su-border: oklch(0.21 0.006 286 / 0.1);
+  --su-accent: oklch(0.55 0.17 252);
+  --su-accent-fg: oklch(0.99 0 0);
+  --su-scrim: oklch(0.15 0.005 286 / 0.4);
+
+  /* Radius — nested radii follow outer = inner + padding */
+  --su-radius-sm: 8px;
+  --su-radius-md: 12px;
+  --su-radius-lg: 18px;
+  --su-radius-xl: 28px;
+
+  /* Shadows — two layered, low-opacity */
+  --su-shadow-sm: 0 1px 2px oklch(0.2 0 0 / 0.06), 0 1px 1px oklch(0.2 0 0 / 0.04);
+  --su-shadow-md: 0 1px 2px oklch(0.2 0 0 / 0.05), 0 8px 24px -6px oklch(0.2 0 0 / 0.1);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --su-fg: oklch(0.96 0.003 286);
+    --su-bg: oklch(0.16 0.004 286);
+    --su-surface: oklch(0.21 0.005 286);
+    --su-muted: oklch(0.71 0.01 286);
+    --su-border: oklch(1 0 0 / 0.1);
+    --su-accent: oklch(0.68 0.15 252);
+    --su-accent-fg: oklch(0.16 0.004 286);
+    --su-scrim: oklch(0 0 0 / 0.6);
+    --su-shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3), 0 1px 1px oklch(0 0 0 / 0.2);
+    --su-shadow-md: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -6px oklch(0 0 0 / 0.45);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --su-fg: oklch(0.96 0.003 286);
+  --su-bg: oklch(0.16 0.004 286);
+  --su-surface: oklch(0.21 0.005 286);
+  --su-muted: oklch(0.71 0.01 286);
+  --su-border: oklch(1 0 0 / 0.1);
+  --su-accent: oklch(0.68 0.15 252);
+  --su-accent-fg: oklch(0.16 0.004 286);
+  --su-scrim: oklch(0 0 0 / 0.6);
+  --su-shadow-sm: 0 1px 2px oklch(0 0 0 / 0.3), 0 1px 1px oklch(0 0 0 / 0.2);
+  --su-shadow-md: 0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -6px oklch(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+/*
+ * Constant-motion keyframes (transform only, linear). Components apply them only
+ * when motion is allowed; they read reduced motion through useMotionPreference.
+ */
+@keyframes su-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes su-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes su-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes su-bar {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes su-ping {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* Streamed words settling in: opacity with a 2px blur that clears (crossfade rule, CLAUDE.md §3). */
+@keyframes su-word-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+/* Reduced motion: the same arrival as a plain fade. */
+@keyframes su-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes su-caret {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Expose tokens to Tailwind utilities: bg-su-bg, text-su-muted, ease-su-out, … */
+@theme inline {
+  --color-su-fg: var(--su-fg);
+  --color-su-bg: var(--su-bg);
+  --color-su-surface: var(--su-surface);
+  --color-su-muted: var(--su-muted);
+  --color-su-border: var(--su-border);
+  --color-su-accent: var(--su-accent);
+  --color-su-accent-fg: var(--su-accent-fg);
+  --color-su-scrim: var(--su-scrim);
+
+  --radius-su-sm: var(--su-radius-sm);
+  --radius-su-md: var(--su-radius-md);
+  --radius-su-lg: var(--su-radius-lg);
+  --radius-su-xl: var(--su-radius-xl);
+
+  --shadow-su-sm: var(--su-shadow-sm);
+  --shadow-su-md: var(--su-shadow-md);
+
+  --ease-su-out: var(--su-ease-out);
+  --ease-su-in-out: var(--su-ease-in-out);
+  --ease-su-standard: var(--su-ease-standard);
+  --ease-su-drawer: var(--su-ease-drawer);
+}
